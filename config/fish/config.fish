@@ -27,6 +27,11 @@ bind -M insert \cr history-pager
 
 alias g git
 
+# Attach to the most recent tmux session, or start one if none exist
+function t
+  tmux attach 2>/dev/null; or tmux new-session
+end
+
 alias code 'cd ~/code'
 alias dotfiles 'cd ~/dotfiles'
 
