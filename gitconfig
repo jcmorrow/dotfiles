@@ -1,7 +1,6 @@
 [user]
   email = josh@jcmorrow.com
   name = Josh Morrow
-  signingkey = 4726FAB3
 
 [alias]
   blame = blame -wC
@@ -23,16 +22,13 @@
   pf = push --force-with-lease
   s = status -sb
   sha = "!git rev-list --max-count 1 HEAD | tr -d '\n' | pbcopy"
-  up = !git fetch origin && git rebase origin/master
+  up = !git fetch origin && git rebase origin/main
 
 [checkout]
 defaultRemote=origin
 
 [color]
   ui = auto
-[commit]
-  gpgSign = false
-
 [core]
   editor=nvim
   excludesfile = ~/.gitignore
@@ -54,9 +50,6 @@ defaultRemote=origin
 
 [github]
   user = jcmorrow
-
-[gpg]
-  program = gpg2
 
 [grep]
   lineNumber = true

@@ -9,7 +9,4 @@ vim.filetype.add({
     [".*%.bb"] = "clojure",
     ["Tiltfile"] = "python",
   },
-  extension = {
-    ncl = "nickel", -- Add Nickel filetype detection
-  },
 })

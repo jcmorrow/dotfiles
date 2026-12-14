@@ -1,2 +1,2 @@
 DOTFILES_DIRS="$HOME/dotfiles"
-EXCLUDES="README.md"
+EXCLUDES="README.md layout1.txt clean_symlinks.sh"

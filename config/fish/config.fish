@@ -1,13 +1,12 @@
-
 fish_add_path ~/.bin
-fish_add_path ~/.deno/bin
 fish_add_path ~/.local/bin
-fish_add_path ~/.local/share/nvim/site
 fish_add_path /opt/homebrew/bin
 fish_add_path /opt/homebrew/sbin
 fish_add_path /usr/local/bin
-fish_add_path (go env GOROOT)/bin
-fish_add_path (go env GOPATH)/bin
+if command -v go > /dev/null
+  fish_add_path (go env GOROOT)/bin
+  fish_add_path (go env GOPATH)/bin
+end
 fish_add_path --path -a /usr/sbin /sbin
 
 fish_vi_key_bindings
@@ -53,12 +52,6 @@ function kill_server
   end
 end
 
-# opam configuration
-source ~/.opam/opam-init/init.fish > /dev/null 2> /dev/null; or true
-
-# atuin
-# atuin init fish | source
-
 # bun
 set --export BUN_INSTALL "$HOME/.bun"
 fish_add_path $BUN_INSTALL/bin
@@ -68,14 +61,9 @@ if test -f "$HOME/.cargo/env.fish"
     source "$HOME/.cargo/env.fish"
 end
 
-source ~/.config/fish/functions/fish_prompt.fish
-
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
-
-# uv
-fish_add_path "$HOME/.local/bin"
 
 # pnpm
 set -gx PNPM_HOME "$HOME/Library/pnpm"
@@ -83,4 +71,4 @@ fish_add_path "$PNPM_HOME/bin"
 # pnpm end
 
 # opencode
-fish_add_path /Users/jcmorrow/.opencode/bin
+fish_add_path ~/.opencode/bin

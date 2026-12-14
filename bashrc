@@ -14,7 +14,6 @@ _add_path "$HOME/.bin"
 _add_path "/opt/homebrew/bin"
 _add_path "/opt/homebrew/sbin"
 _add_path "$HOME/.local/bin"
-_add_path "$HOME/.deno/bin"
 _add_path "/usr/local/bin"
 if command -v go &>/dev/null; then
   _add_path "$(go env GOROOT)/bin"
@@ -51,7 +50,6 @@ kill_server() {
 
 # Optional: Source external configs if they exist
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
-[ -f "$HOME/.opam/opam-init/init.sh" ] && source "$HOME/.opam/opam-init/init.sh" 2>/dev/null || true
 
 # direnv hook (if installed)
 if command -v direnv &> /dev/null; then
@@ -70,7 +68,11 @@ _add_path "$BUN_INSTALL/bin"
 export PATH
 
 # pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
+if [ "$(uname -s)" = Darwin ]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+else
+  export PNPM_HOME="$HOME/.local/share/pnpm"
+fi
 _add_path "$PNPM_HOME/bin"
 export PATH
 
